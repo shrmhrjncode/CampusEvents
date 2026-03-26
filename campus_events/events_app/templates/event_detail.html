@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form>
+  <div class="row">
+    <div class="col">
+      <label>Title</label>
+      <input type="text" class="form-control" placeholder="Title" value="{{ event.title }}" readonly>
+    </div>
+    <div class="col">
+      <label>Category</label>
+      <input type="text" class="form-control" placeholder="Category" value="{{ event.category.name }}" readonly>
+    </div>
+    <div class="col">
+      <label>Location</label>
+      <input type="text" class="form-control" placeholder="Location" value="{{ event.location }}" readonly>
+    </div>
+  </div>
+  <div class="row">
+     <div class="col">
+        <label>Description</label>
+        <textarea type="text" class="form-control" placeholder="Description" readonly>{{ event.description }}</textarea>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+        <label>Start Date Time</label>
+        <input type="text" class="form-control" placeholder="Start Date Time" value="{{ event.start_datetime }}" readonly>
+    </div>
+        <div class="col">
+        <label>End Date Time</label>
+        <input type="text" class="form-control" placeholder="End Date Time" value="{{ event.end_datetime }}" readonly>
+    </div>
+  </div>
+</form>
+{% endblock %}

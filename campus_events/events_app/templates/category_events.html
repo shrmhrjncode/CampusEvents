@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ category.name }} Events</h2>
+
+<ul>
+
+{% for event in events %}
+
+<li>
+
+<a href="/event_detail/{{ event.id }}">
+
+{{ event.title }}
+
+</a>
+
+</li>
+
+{% empty %}
+
+<p>No events in this category.</p>
+
+{% endfor %}
+
+</ul>
+
+{% endblock %}

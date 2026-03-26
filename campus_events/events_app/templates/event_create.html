@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="POST">
+{% csrf_token %}
+  <div class="row">
+    <div class="col">
+      <label>Title</label>
+      <input type="text" class="form-control" placeholder="Title" name="title" required>
+    </div>
+    <div class="col">
+      <label>Category</label>
+      <select class="form-control" name="category">
+
+        {% for c in category %}
+
+        <option value="{{c.id}}">
+        {{c.name}}
+        </option>
+
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col">
+      <label>Location</label>
+      <input type="text" class="form-control" placeholder="Location" name="location">
+    </div>
+  </div>
+  <div class="row">
+     <div class="col">
+        <label>Description</label>
+        <textarea type="text" class="form-control" placeholder="Description" name="description"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+        <label>Start Date Time</label>
+        <input type="datetime-local" class="form-control" placeholder="Start Date Time" name="start_datetime">
+    </div>
+        <div class="col">
+        <label>End Date Time</label>
+        <input type="datetime-local" class="form-control" placeholder="End Date Time" name="end_datetime">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+        <label>Contact Name</label>
+        <input type="text" class="form-control" placeholder="Contact Name" name="contact_name">
+    </div>
+    <div class="col">
+        <label>Contact Email</label>
+        <input type="email" class="form-control" placeholder="Contact Email" name="contact_email">
+    </div>
+  </div>
+  <div class="row">
+    <button  class="btn btn-success" type="submit">Add Event</button>
+  </div>
+</form>
+{% endblock %}
